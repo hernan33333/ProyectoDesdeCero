@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html>
+    <head>
+        <title>Agregar automóvil</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"/>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    </head>
+    <body>
+        <div class="container">
+            <form method="post" th:object="${automovil}" th:action="@{/automovil/agregar}">
+                <div class="row">
+                    <div class="col-6">
+                        <label class="form-label">Color</label>
+                        <input class="form-control" type="text" th:field="*{Color}">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label">Modelo</label>
+                        <input class="form-control" type="text" th:field="*{Modelo}">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label">Precio</label>
+                        <input class="form-control" type="number"th:field="*{Precio}">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label">Año</label>
+                        <input class="form-control" type="number" th:field="*{Anio}">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label">Puertas</label>
+                        <input class="form-control" type="number" th:field="*{Puertas}">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label">Pais</label>
+                        <input class="form-control" type="text" th:field="*{Pais}">
+                    </div>
+                    <div class="col-6">
+                        <select id="ddlAgencias" th:field="*{Agencia.IdAgencia}">
+                            <option value="0">Seleccione una agencia</option>
+                            <option th:each="agencia : ${agencias}" th:value="${agencia.IdAgencia}" th:text="${agencia.Nombre}"></option>
+                        </select>
+                    </div>
+                    <div class="col-3">
+                        <button type="submit" class="btn btn-success">Agregar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </body>
+    
+</html>

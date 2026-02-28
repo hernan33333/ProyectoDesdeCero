@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html>
+    <head>
+        <title>Automovil</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"/>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    </head>
+    <body>
+        <div class="container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">Automóvil</th>
+                        <th scope="col">Detalles</th>
+                        <th scope="col">Precio</th>
+                        <th scope="col">Agencia</th>
+                        <th scope="col">Estatus en agencia</th>
+                        <th scope="col">
+                            <b>Acciones</b>
+                            <a class="col-12 btn btn-success" th:href="@{automovil/agregar}">
+                                Agregar
+                            </a>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="table-group-divider">
+                    <tr th:each="automovil : ${automoviles}">
+                        <td>
+                            <div class="row">
+                                <span class="col-12" th:text="${automovil.Modelo}"></span>
+                                <span class="col-12" th:text="${automovil.Anio}"></span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="row">
+                                <span class="col-12" th:text="${automovil.Color}"></span>
+                                <span class="col-12" th:text="${automovil.Anio}"></span>
+                                <span class="col-12" th:text="${automovil.Puertas}"></span>
+                                <span class="col-12" th:text="${automovil.Pais}"></span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="row">
+                                <span class="col-12" th:text="${automovil.Precio}"></span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="row">
+                                <span class="col-12" th:text="${automovil.Agencia.Nombre}"></span>
+                                <span class="col-12" th:text="${automovil.Agencia.Telefono}"></span>
+                                <span class="col-12" th:text="${automovil.Agencia.Correo}"></span>
+                                <span class="col-12" th:text="${automovil.Agencia.Web}"></span>
+                                <span class="col-12" th:text="${automovil.Agencia.Localidad}"></span>
+                            </div>
+                        </td>
+                        <td>
+                            <div>
+                                <span class="col-12" th:text="${automovil.Status == 1 ? 'Activo' : 'Inactivo'}"></span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="row">
+                                <a class="col-12 btn btn-warning" th:href="@{automovil/getbyid/IdAutomovil (IdAutomovil = ${automovil.IdAutomovil})}">Editar</a>
+                                <button class="col-12 btn btn-danger" th:value="${automovil.IdAutomovil}"onclick="EliminarAutomovil(this)">Eliminar</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </body>
+    
+    <script>
+        
+        function EliminarAutomovil(input){
+            
+            $.ajax({
+                
+                url:"/automovil/eliminar/" + $(input).val(),
+                type:"post",
+                dataType: "json",
+                success: function (data, textStatus, jqXHR) {
+                        
+                    if (data.correct) {
+
+                        alert("¡Automovil eliminado correctamente!");
+                        location.reload(true);
+
+                    } else {
+                        
+                        console.log("Hubo un problema al eliminar: " + data.errorMessage);
+                        
+                    }
+                        
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                        
+                        console.log("Hubo un error al conectar con el servidor");
+                        
+                }
+                
+            });
+            
+        }
+        
+    </script>
+    
+</html>
